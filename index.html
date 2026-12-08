@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио Hard-Surface 3D художника: навыки, работы и отзывы клиентов.">
+    <title>Шилова Анжела — Портфолио</title>
+    <link rel="icon" type="image/svg+xml" href="images/ui/favicon.svg">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Применяет сохранённую тему до отрисовки страницы, чтобы не мигала светлая -->
+    <script src="js/theme.js"></script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div class="page">
+    <header class="topbar">
+        <div class="topbar__logo" aria-hidden="true"></div>
+        <nav class="topbar__nav" aria-label="Главная навигация">
+            <a class="btn" href="#skills">навыки</a>
+            <a class="btn" href="#projects">проекты</a>
+            <a class="btn" href="#contacts">ещё</a>
+        </nav>
+        <button class="btn topbar__theme js-only" type="button" id="themeToggle" aria-pressed="false">
+            тёмная тема
+        </button>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <h1 class="hero__title">
+                <span class="hero__name">Шилова</span>
+                <span class="hero__name">Анжела</span>
+            </h1>
+            <p class="hero__subtitle"><span lang="en">Hard-Surface 3D</span> художник</p>
+            <div class="hero__cursor" aria-hidden="true">⌁</div>
+        </section>
+
+        <section class="window" id="skills" aria-labelledby="skills-title">
+            <h2 class="window__titlebar" id="skills-title">Навыки</h2>
+            <div class="window__content">
+                <ul class="skills">
+                    <li class="skills__item">
+                        <img class="skills__icon" src="images/skills/blender.svg" alt="" width="90" height="90">
+                        <span class="skills__name">Blender</span>
+                    </li>
+                    <li class="skills__item">
+                        <img class="skills__icon" src="images/skills/substance.png" alt="" width="90" height="90">
+                        <span class="skills__name">Substance Painter</span>
+                    </li>
+                    <li class="skills__item">
+                        <img class="skills__icon" src="images/skills/marmoset.png" alt="" width="90" height="90">
+                        <span class="skills__name">Marmoset</span>
+                    </li>
+                    <li class="skills__item">
+                        <img class="skills__icon" src="images/skills/photoshop.svg" alt="" width="90" height="90">
+                        <span class="skills__name">Photoshop</span>
+                    </li>
+                    <li class="skills__item">
+                        <img class="skills__icon" src="images/skills/maya.png" alt="" width="90" height="90">
+                        <span class="skills__name">Maya</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="window" id="projects" aria-labelledby="projects-title">
+            <h2 class="window__titlebar" id="projects-title">Работы</h2>
+            <div class="window__content">
+                <article class="project">
+                    <div class="project__image-box">
+                        <img class="project__image" id="projectImage"
+                             src="images/content/work.jpg"
+                             alt="3D-рендер: потёртый сине-зелёный седан, припаркованный во дворе среди зелени"
+                             width="1920" height="1080" decoding="async">
+                    </div>
+                    <div class="project__info">
+                        <div>
+                            <h3 class="project__title"><span lang="en">Hard-Surface 3D</span> художник</h3>
+                            <p class="project__desc">Создание высокодетализированных моделей техники, оружия и транспорта. Полный пайплайн: HighPoly → LowPoly → UV → Bake → Текстурирование → Рендер.</p>
+                            <p class="project__counter js-only" id="workCounter" aria-live="polite">Работа 1 из 9</p>
+                        </div>
+                        <button class="project__btn js-only" type="button" id="nextWork">
+                            <span aria-hidden="true">&gt;&gt;&gt;&gt;&gt;&gt;</span>
+                            <span class="visually-hidden">Следующая работа</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="more" id="contacts" aria-labelledby="contacts-title">
+            <h2 class="more__title" id="contacts-title">Ещё</h2>
+            <ul class="more__list">
+                <li class="more__item">
+                    <button class="more__icon js-only" type="button" id="openReviews">
+                        <img class="more__icon-img" src="images/ui/folder.png" alt="" width="70" height="70">
+                        <span class="more__icon-label">отзывы</span>
+                    </button>
+                </li>
+                <!-- Пока без действия. Когда будут страницы, замени <button disabled> на <a href="..."> -->
+                <li class="more__item">
+                    <button class="more__icon" type="button" disabled>
+                        <img class="more__icon-img" src="images/ui/computer.png" alt="" width="70" height="70">
+                        <span class="more__icon-label">соц сети</span>
+                    </button>
+                </li>
+                <li class="more__item">
+                    <button class="more__icon" type="button" disabled>
+                        <img class="more__icon-img" src="images/ui/notepad.png" alt="" width="70" height="70">
+                        <span class="more__icon-label">блокнот</span>
+                    </button>
+                </li>
+                <li class="more__item">
+                    <button class="more__icon" type="button" disabled>
+                        <img class="more__icon-img" src="images/ui/book.png" alt="" width="70" height="70">
+                        <span class="more__icon-label">книга</span>
+                    </button>
+                </li>
+            </ul>
+            <noscript>
+                <p class="more__noscript">Для галереи работ, отзывов и смены темы нужен включённый JavaScript.</p>
+            </noscript>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Шилова Анжела</p>
+    </footer>
+</div>
+
+<div class="taskbar">
+    <button class="taskbar__start js-only" type="button" id="startButton">START</button>
+    <time class="taskbar__clock" id="clock">00:00</time>
+</div>
+
+<dialog class="reviews" id="reviewsDialog" aria-labelledby="reviews-title">
+    <button class="reviews__close" type="button" id="closeReviews">
+        <span aria-hidden="true">✕</span> Закрыть
+    </button>
+    <div class="reviews__container window">
+        <h2 class="window__titlebar" id="reviews-title"><span aria-hidden="true">📝</span> Отзывы клиентов</h2>
+        <div class="window__content">
+            <div class="reviews__list" id="reviewsList" tabindex="-1"></div>
+
+            <form class="form" id="reviewForm">
+                <h3 class="form__title"><span aria-hidden="true">✨</span> Оставить отзыв</h3>
+
+                <label class="form__label" for="reviewName">Ваше имя</label>
+                <input class="form__input" type="text" id="reviewName" name="author"
+                       required minlength="2" maxlength="50" autocomplete="name">
+
+                <label class="form__label" for="reviewMessage">Ваш отзыв</label>
+                <textarea class="form__textarea" id="reviewMessage" name="text"
+                          required minlength="5" maxlength="1000" rows="4"></textarea>
+
+                <p class="form__status" id="formStatus" role="status"></p>
+                <button class="form__submit" type="submit">
+                    <span aria-hidden="true">📨</span> Отправить
+                </button>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="js/script.js" defer></script>
+</body>
+</html>
