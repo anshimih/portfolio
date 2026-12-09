@@ -36,6 +36,7 @@
     --spacing-xl: 60px;
 
     --font-main: "MS Sans Serif", Tahoma, Verdana, sans-serif;
+    --font-mono: "Courier New", Courier, monospace;
     --font-size-hero: clamp(3rem, 11vw, 6.875rem);
     --font-size-subtitle: clamp(1.25rem, 3vw, 2rem);
     --font-size-title: clamp(1.375rem, 3vw, 1.875rem);
@@ -171,6 +172,7 @@ html:not(.js) .js-only {
 .project__btn,
 .taskbar__start,
 .reviews__close,
+.popup__close,
 .form__submit {
     background: var(--color-bg-window);
     border: var(--size-border) solid;
@@ -184,6 +186,7 @@ html:not(.js) .js-only {
 .project__btn:active,
 .taskbar__start:active,
 .reviews__close:active,
+.popup__close:active,
 .form__submit:active {
     border-color: var(--color-border-dark) var(--color-border-light) var(--color-border-light) var(--color-border-dark);
 }
@@ -192,6 +195,7 @@ html:not(.js) .js-only {
 .project__btn:hover,
 .taskbar__start:hover,
 .reviews__close:hover,
+.popup__close:hover,
 .form__submit:hover {
     background: var(--color-bg-light);
 }
@@ -324,16 +328,22 @@ html:not(.js) .js-only {
     text-align: center;
 }
 
-/* Работы */
+/* Работы: картинка, под ней управление, затем описание */
 .project {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "image info"
+        "image controls";
     gap: var(--spacing-lg);
 }
 
 .project__image-box {
-    flex: 1 1 320px;
+    grid-area: image;
+    align-self: start;
     min-width: 0;
+    border: 20px solid var(--color-bg-image-frame);
 }
 
 .project__image {
@@ -341,14 +351,10 @@ html:not(.js) .js-only {
     aspect-ratio: 16 / 9;
     object-fit: contain;
     background: var(--color-bg-image);
-    border: 20px solid var(--color-bg-image-frame);
 }
 
 .project__info {
-    flex: 0 1 320px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    grid-area: info;
     min-width: 0;
 }
 
@@ -362,15 +368,21 @@ html:not(.js) .js-only {
     line-height: 1.5;
 }
 
+.project__controls {
+    grid-area: controls;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
 .project__counter {
-    margin-top: var(--spacing-md);
     color: var(--color-text-muted);
 }
 
 .project__btn {
     display: block;
     width: 170px;
-    margin-top: var(--spacing-lg);
     padding: 16px;
     font-size: 1.75rem;
     text-align: center;
@@ -476,6 +488,83 @@ html:not(.js) .js-only {
     border-color: var(--color-border-dark) var(--color-border-light) var(--color-border-light) var(--color-border-dark);
     color: var(--color-text-main);
     font-size: 1.375rem;
+}
+
+/* ==========================================================================
+   Небольшие окна (<dialog>): соц сети, блокнот, справка
+   ========================================================================== */
+.popup {
+    width: min(90vw, 520px);
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    background: var(--color-bg-window);
+    border: var(--size-border-window) solid;
+    border-color: var(--color-border-light) var(--color-border-dark) var(--color-border-dark) var(--color-border-light);
+    color: var(--color-text-main);
+}
+
+.popup::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.popup__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-sm);
+    background: var(--color-titlebar-bg);
+    color: var(--color-text-light);
+}
+
+.popup__title {
+    font-size: 1.25rem;
+    font-weight: normal;
+}
+
+.popup__close {
+    flex: none;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 var(--spacing-sm);
+    font-size: 1rem;
+}
+
+.popup__body {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-text);
+    line-height: 1.5;
+}
+
+.popup__paper {
+    padding: var(--spacing-md);
+    background: var(--color-bg-white);
+    border: var(--size-border) solid;
+    border-color: var(--color-border-dark) var(--color-border-light) var(--color-border-light) var(--color-border-dark);
+    font-family: var(--font-mono);
+}
+
+.popup__paper p + p {
+    margin-top: var(--spacing-md);
+}
+
+.popup__links {
+    margin-top: var(--spacing-md);
+}
+
+.popup__link {
+    color: var(--color-text-accent);
+}
+
+.popup__list {
+    padding-left: var(--spacing-md);
+    list-style: square;
+}
+
+.popup__list li + li {
+    margin-top: var(--spacing-sm);
 }
 
 /* ==========================================================================
@@ -630,13 +719,26 @@ html:not(.js) .js-only {
     }
 
     .project {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas:
+            "image"
+            "controls"
+            "info";
+        gap: var(--spacing-md);
     }
 
-    .project__image-box,
-    .project__info {
-        flex: 0 0 auto;
-        width: 100%;
+    /* Кнопка «дальше» стоит сразу под фотографией, а не после описания */
+    .project__controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .project__btn {
+        width: auto;
+        padding: var(--spacing-sm) 28px;
     }
 }
 
@@ -662,8 +764,13 @@ html:not(.js) .js-only {
         padding: var(--spacing-md);
     }
 
-    .project__image {
+    .project__image-box {
         border-width: 8px;
+    }
+
+    .project__btn {
+        padding: 8px 20px;
+        font-size: 1.5rem;
     }
 
     .more__title {

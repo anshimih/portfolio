@@ -75,16 +75,16 @@
                              alt="3D-рендер: потёртый сине-зелёный седан, припаркованный во дворе среди зелени"
                              width="1920" height="1080" decoding="async">
                     </div>
-                    <div class="project__info">
-                        <div>
-                            <h3 class="project__title"><span lang="en">Hard-Surface 3D</span> художник</h3>
-                            <p class="project__desc">Создание высокодетализированных моделей техники, оружия и транспорта. Полный пайплайн: HighPoly → LowPoly → UV → Bake → Текстурирование → Рендер.</p>
-                            <p class="project__counter js-only" id="workCounter" aria-live="polite">Работа 1 из 9</p>
-                        </div>
+                    <div class="project__controls">
+                        <p class="project__counter js-only" id="workCounter" aria-live="polite">Работа 1 из 9</p>
                         <button class="project__btn js-only" type="button" id="nextWork">
                             <span aria-hidden="true">&gt;&gt;&gt;&gt;&gt;&gt;</span>
                             <span class="visually-hidden">Следующая работа</span>
                         </button>
+                    </div>
+                    <div class="project__info">
+                        <h3 class="project__title"><span lang="en">Hard-Surface 3D</span> художник</h3>
+                        <p class="project__desc">Создание высокодетализированных моделей техники, оружия и транспорта. Полный пайплайн: HighPoly → LowPoly → UV → Bake → Текстурирование → Рендер.</p>
                     </div>
                 </article>
             </div>
@@ -99,23 +99,22 @@
                         <span class="more__icon-label">отзывы</span>
                     </button>
                 </li>
-                <!-- Пока без действия. Когда будут страницы, замени <button disabled> на <a href="..."> -->
                 <li class="more__item">
-                    <button class="more__icon" type="button" disabled>
+                    <button class="more__icon js-only" type="button" data-popup="socialDialog">
                         <img class="more__icon-img" src="images/ui/computer.png" alt="" width="70" height="70">
                         <span class="more__icon-label">соц сети</span>
                     </button>
                 </li>
                 <li class="more__item">
-                    <button class="more__icon" type="button" disabled>
+                    <button class="more__icon js-only" type="button" data-popup="notepadDialog">
                         <img class="more__icon-img" src="images/ui/notepad.png" alt="" width="70" height="70">
                         <span class="more__icon-label">блокнот</span>
                     </button>
                 </li>
                 <li class="more__item">
-                    <button class="more__icon" type="button" disabled>
+                    <button class="more__icon js-only" type="button" data-popup="helpDialog">
                         <img class="more__icon-img" src="images/ui/book.png" alt="" width="70" height="70">
-                        <span class="more__icon-label">книга</span>
+                        <span class="more__icon-label">справка</span>
                     </button>
                 </li>
             </ul>
@@ -134,6 +133,54 @@
     <button class="taskbar__start js-only" type="button" id="startButton">START</button>
     <time class="taskbar__clock" id="clock">00:00</time>
 </div>
+
+<dialog class="popup" id="socialDialog" aria-labelledby="social-title">
+    <div class="popup__bar">
+        <h2 class="popup__title" id="social-title">Соц сети</h2>
+        <button class="popup__close" type="button" data-close aria-label="Закрыть окно"><span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="popup__body">
+        <p>Здесь можно посмотреть код этого сайта и другие мои учебные проекты.</p>
+        <ul class="popup__links">
+            <li>
+                <a class="popup__link" href="https://github.com/anshimih" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (откроется в новой вкладке)</span></a>
+            </li>
+            <!-- Новую ссылку добавляй по образцу:
+            <li><a class="popup__link" href="https://..." target="_blank" rel="noopener noreferrer">Название<span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+            -->
+        </ul>
+    </div>
+</dialog>
+
+<dialog class="popup" id="notepadDialog" aria-labelledby="notepad-title">
+    <div class="popup__bar">
+        <h2 class="popup__title" id="notepad-title">Обо мне.txt — Блокнот</h2>
+        <button class="popup__close" type="button" data-close aria-label="Закрыть окно"><span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="popup__body">
+        <!-- Замени этот текст на свой -->
+        <div class="popup__paper">
+            <p>Я <span lang="en">Hard-Surface 3D</span> художник. Создаю высокодетализированные модели техники, оружия и транспорта.</p>
+            <p>Работаю в Blender, Maya, Substance Painter, Marmoset и Photoshop.</p>
+            <p>Пайплайн: HighPoly → LowPoly → UV → Bake → текстурирование → рендер.</p>
+        </div>
+    </div>
+</dialog>
+
+<dialog class="popup" id="helpDialog" aria-labelledby="help-title">
+    <div class="popup__bar">
+        <h2 class="popup__title" id="help-title">Справка</h2>
+        <button class="popup__close" type="button" data-close aria-label="Закрыть окно"><span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="popup__body">
+        <ul class="popup__list">
+            <li>Кнопка со стрелками в разделе «Работы» показывает следующую работу.</li>
+            <li>Папка «отзывы» открывает отзывы клиентов, там можно оставить свой.</li>
+            <li>Кнопка «тёмная тема» в шапке переключает оформление.</li>
+            <li>С клавиатуры: Tab переходит к следующему элементу, Enter нажимает кнопку, Esc закрывает окно.</li>
+        </ul>
+    </div>
+</dialog>
 
 <dialog class="reviews" id="reviewsDialog" aria-labelledby="reviews-title">
     <button class="reviews__close" type="button" id="closeReviews">

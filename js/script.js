@@ -133,6 +133,51 @@ function initGallery() {
     nextButton.addEventListener('click', () => showWork(currentWork + 1));
 }
 
+// ===== Модальные окна (<dialog>) =====
+
+function lockScroll() {
+    document.body.style.overflow = 'hidden';
+}
+
+function unlockScroll() {
+    document.body.style.overflow = '';
+}
+
+function openModal(dialog) {
+    if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+    } else {
+        dialog.setAttribute('open', '');
+    }
+    lockScroll();
+
+    if (canAnimate()) {
+        window.gsap.fromTo(dialog, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2 });
+    }
+}
+
+// Маленькие окна (соц сети, блокнот, справка): кнопка с data-popup="id окна"
+function initPopups() {
+    document.querySelectorAll('[data-popup]').forEach((trigger) => {
+        const dialog = document.querySelector(`#${trigger.dataset.popup}`);
+        if (!dialog) {
+            console.error(`Не найдено окно: ${trigger.dataset.popup}`);
+            return;
+        }
+
+        trigger.addEventListener('click', () => openModal(dialog));
+
+        // Закрытие по кнопке ✕ и по клику на затемнённый фон (клик попадает в сам <dialog>).
+        // Esc закрывает <dialog> сам.
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog || event.target.closest('[data-close]')) {
+                dialog.close();
+            }
+        });
+        dialog.addEventListener('close', unlockScroll);
+    });
+}
+
 // ===== Отзывы =====
 
 function getUserReviews() {
@@ -190,12 +235,7 @@ function initReviews() {
     };
 
     const openDialog = () => {
-        if (typeof dialog.showModal === 'function') {
-            dialog.showModal();
-        } else {
-            dialog.setAttribute('open', '');
-        }
-        document.body.style.overflow = 'hidden';
+        openModal(dialog);
         renderReviews(list);
     };
 
@@ -204,7 +244,7 @@ function initReviews() {
             dialog.close();
         } else {
             dialog.removeAttribute('open');
-            document.body.style.overflow = '';
+            unlockScroll();
         }
     };
 
@@ -266,7 +306,7 @@ function initReviews() {
 
     // Esc закрывает <dialog> сам, нам нужно только вернуть прокрутку страницы
     dialog.addEventListener('close', () => {
-        document.body.style.overflow = '';
+        unlockScroll();
         status.textContent = '';
     });
 }
@@ -301,6 +341,7 @@ function initTaskbar() {
 
 initGallery();
 initReviews();
+initPopups();
 initTaskbar();
 initIntroAnimation();
 initScrollReveal();
